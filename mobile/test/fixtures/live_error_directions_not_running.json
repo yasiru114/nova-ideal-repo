@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:49.391132600Z","status":409,"error":"Conflict","message":"Directions are available while the trip is in progress.","path":"/api/driver/trips/37/directions"}

@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:50.481215900Z","status":409,"error":"Conflict","message":"Finish your current trip before starting another one.","path":"/api/driver/trips/38/start"}

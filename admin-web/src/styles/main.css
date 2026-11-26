@@ -1,0 +1,9 @@
+/* Hand-written styles of the NovaSys admin console. No CSS framework is used.
+   Order matters: tokens first, then the reset, then layout, components and page-specific rules. */
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './pages.css';
+@import './map.css';

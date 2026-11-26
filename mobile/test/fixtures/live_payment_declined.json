@@ -1,0 +1,1 @@
+{"id":9,"invoiceId":15,"invoiceNo":"INV-202611-00013","billingMonth":"2026-11","amount":2400.00,"method":"CARD","methodDetail":"Card ending 0002","status":"FAILED","failureReason":"Your bank declined the payment. No money was taken.","createdAt":"2026-11-25T06:16:55.322114800Z","parentName":"Live Test Payer"}

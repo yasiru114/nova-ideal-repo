@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:46.522827400Z","status":413,"error":"Payload Too Large","message":"The file is too large. The limit is 5 MB.","path":"/api/driver/documents"}

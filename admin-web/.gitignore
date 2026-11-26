@@ -1,0 +1,7 @@
+node_modules/
+dist/
+check-screenshots/
+.env
+.env.local
+.env.*.local
+*.log

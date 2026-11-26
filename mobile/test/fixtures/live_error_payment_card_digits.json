@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:55.246207100Z","status":400,"error":"Bad Request","message":"Please correct the highlighted fields","path":"/api/parent/invoices/15/pay","fieldErrors":{"cardLast4":"Enter a valid card number"}}

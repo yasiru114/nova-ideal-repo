@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:49.382499100Z","status":409,"error":"Conflict","message":"Location is only shared while a trip is in progress.","path":"/api/driver/trips/37/location"}

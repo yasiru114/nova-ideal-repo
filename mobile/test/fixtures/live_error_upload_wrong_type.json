@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:45.316687200Z","status":400,"error":"Bad Request","message":"Only PDF, JPG and PNG files are accepted","path":"/api/driver/documents"}

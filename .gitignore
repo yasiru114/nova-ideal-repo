@@ -1,0 +1,36 @@
+# Backend
+backend/target/
+backend/data/
+backend/uploads/
+
+# Admin web
+admin-web/node_modules/
+admin-web/dist/
+admin-web/.env
+admin-web/.env.local
+
+# Mobile
+mobile/build/
+mobile/.dart_tool/
+
+# Secrets and local settings must never be committed
+*.env
+!*.env.example
+firebase-service-account*.json
+google-services.json
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Backup files
+novasys.zip
+
+# Additional generated files
+node_modules/
+.gradle/
+.dart_tool/
+*.log
+novasys.zip

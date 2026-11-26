@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:46.550509200Z","status":400,"error":"Bad Request","message":"Upload these documents first: Driving licence, National ID (NIC), Police clearance report, Vehicle registration (CR).","path":"/api/driver/documents/submit"}

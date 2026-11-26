@@ -1,0 +1,1454 @@
+/* Shared components: buttons, cards, chips, filters, forms, tables, tabs, states, dialogs, toasts. */
+
+/* ---- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+}
+
+.btn--primary {
+  background: var(--teal-600);
+  color: #ffffff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--teal-700);
+  color: #ffffff;
+}
+
+.btn--secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+  color: var(--teal-900);
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-dark);
+  color: #ffffff;
+}
+
+.btn--danger-outline {
+  background: var(--surface);
+  border-color: #f1a9a3;
+  color: var(--danger-text);
+}
+
+.btn--danger-outline:hover:not(:disabled) {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--neutral-bg);
+  color: var(--text);
+}
+
+.btn--sm {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.btn--icon {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* A request is in flight: the button is disabled and shows a small spinner. */
+.btn.is-busy {
+  position: relative;
+  opacity: 0.8;
+}
+
+.btn.is-busy::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- cards */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 20px 0;
+}
+
+.card__title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card__subtitle {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+/* A flush card lets tables and lists run to its edges. */
+.card--flush .card__body {
+  gap: 0;
+  padding: 10px 0 0;
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.card--sos {
+  border-color: #f4c7c3;
+}
+
+.card__note {
+  padding: 10px 20px 0;
+  font-size: 13px;
+}
+
+.card__body > .card__note {
+  padding: 0;
+}
+
+/* ---- stat cards */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.stat--link:hover {
+  border-color: var(--teal-600);
+  color: var(--text);
+}
+
+.stat__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat__label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.stat__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.stat__value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.stat__detail {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stat--warning .stat__icon {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.stat--success .stat__icon {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.stat--danger {
+  border-color: #f4c7c3;
+}
+
+.stat--danger .stat__icon {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* ---- small pieces */
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+  font-weight: 800;
+}
+
+.avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.avatar--md {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.name-cell__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name-cell__name {
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.name-cell__secondary {
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: break-word;
+}
+
+.details {
+  display: grid;
+  gap: 12px 20px;
+}
+
+.details--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.details--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.details--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.details__item {
+  min-width: 0;
+}
+
+.details__item--wide {
+  grid-column: 1 / -1;
+}
+
+.details dt {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.details dd {
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.section-title__count {
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  font-size: 12px;
+}
+
+.simple-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-list__item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.simple-list__item:last-child {
+  border-bottom: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chip--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.chip--info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.chip--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.chip--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.chip--neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+
+/* ---- banners */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.banner__icon {
+  margin-top: 1px;
+}
+
+.banner__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banner__title {
+  font-weight: 800;
+}
+
+.banner--info {
+  background: var(--teal-50);
+  border-color: #bfe3dd;
+  color: var(--teal-900);
+}
+
+.banner--success {
+  background: var(--success-bg);
+  border-color: #a9e8c1;
+  color: #05603a;
+}
+
+.banner--warning {
+  background: var(--warning-bg);
+  border-color: #f2dfa5;
+  color: #6b4508;
+}
+
+.banner--danger {
+  background: var(--danger-bg);
+  border-color: #f4c7c3;
+  color: #7a1a12;
+}
+
+.banner .details dt {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* ---- filters and inputs */
+
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card--flush .filter-bar {
+  padding: 6px 20px 12px;
+}
+
+.filter-bar__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.filter-bar__problem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.card--flush .filter-bar__problem {
+  padding: 0 20px 12px;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.filter--search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 440px;
+}
+
+.filter__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.filter__label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.result-count {
+  color: var(--text-secondary);
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.card--flush .result-count {
+  padding: 0 20px 8px;
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.input::placeholder {
+  color: #8a9995;
+}
+
+.input:hover {
+  border-color: #9fb1ad;
+}
+
+.input:focus-visible {
+  border-color: var(--teal-600);
+  outline-offset: 0;
+}
+
+.input[readonly] {
+  background: var(--surface-muted);
+}
+
+.input--search {
+  padding-left: 36px;
+}
+
+.input--compact {
+  min-height: 38px;
+  width: auto;
+  min-width: 150px;
+}
+
+.input--textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.5;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--teal-600);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--neutral-bg);
+  border-radius: 10px;
+}
+
+.segmented__option {
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.segmented__option.is-active {
+  background: var(--surface);
+  color: var(--teal-900);
+  box-shadow: var(--shadow-sm);
+}
+
+/* A group of radio buttons drawn as cards (report types). */
+.choice-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choice-group__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.choice-group__options {
+  display: grid;
+  gap: 10px;
+}
+
+.choice-group__options--3 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--teal-600);
+}
+
+.choice:has(.choice__input:checked) {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  box-shadow: inset 0 0 0 1px var(--teal-600);
+}
+
+.choice:has(.choice__input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice__input {
+  margin: 3px 0 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--teal-600);
+}
+
+.choice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice__title {
+  font-weight: 800;
+}
+
+.choice__description {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---- forms */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form__intro {
+  color: var(--text-secondary);
+}
+
+.form__error {
+  padding: 10px 14px;
+  background: var(--danger-bg);
+  border: 1px solid #f4c7c3;
+  border-radius: 10px;
+  color: #7a1a12;
+  font-weight: 600;
+}
+
+.form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form--grid .form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.form--grid .field {
+  grid-column: 1 / -1;
+}
+
+.form--grid .field--half {
+  grid-column: auto;
+}
+
+.form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form--login .form__actions .btn {
+  width: 100%;
+}
+
+.form.is-busy {
+  cursor: progress;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field__label {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.field__required {
+  color: var(--danger-text);
+}
+
+.field__counter {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.field__hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.field__error {
+  color: var(--danger-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field--invalid .input {
+  border-color: var(--danger);
+}
+
+.field--checkbox .field__hint {
+  padding-left: 28px;
+}
+
+.confirm__message {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- tables
+ *
+ * Text in a table wraps between words only, so no column becomes narrower than its longest word.
+ * When the columns do not fit the card, the table scrolls sideways inside the card (.table-wrap)
+ * and the page itself stays still.
+ */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* While it scrolls sideways the area can take the keyboard focus, so the arrow keys scroll it (see table.js). */
+.table-wrap:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Dates, numbers and amounts stay on one line (columns marked nowrap, and right-aligned figures). */
+.table td.is-nowrap,
+.table td.is-right {
+  white-space: nowrap;
+}
+
+/* One unbroken "word" wider than this (a pasted link, a row of letters) is cut, so it cannot make a column absurdly wide. */
+.table .name-cell__text,
+.table .long-text {
+  max-width: 26rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table caption {
+  caption-side: top;
+  height: 0;
+}
+
+.table th {
+  padding: 10px 14px;
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 20px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 20px;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .is-right {
+  text-align: right;
+}
+
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.table__sort:hover {
+  color: var(--teal-900);
+}
+
+.table__sort-mark {
+  display: inline-block;
+  min-width: 14px;
+  font-size: 10px;
+}
+
+.table tr.is-clickable {
+  cursor: pointer;
+}
+
+.table tr.is-clickable:hover td {
+  background: var(--teal-50);
+}
+
+.table tr.is-clickable:focus-visible {
+  outline-offset: -3px;
+}
+
+.table tr.is-selected td {
+  background: var(--teal-50);
+}
+
+.table tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--teal-600);
+}
+
+.table__pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.table__pager-text {
+  margin-right: auto;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---- tabs */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/*
+ * The line under the tabs is drawn inside the list (an inset shadow), and the coloured edge of
+ * the active tab sits on top of it. Nothing sticks out below the list, so scrolling sideways on
+ * a narrow screen never brings an up-and-down scroll bar with it.
+ */
+.tabs__list {
+  display: flex;
+  gap: 4px;
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tabs__tab {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabs__tab:hover {
+  color: var(--text);
+}
+
+.tabs__tab.is-active {
+  border-bottom-color: var(--teal-600);
+  color: var(--teal-900);
+}
+
+.tabs__tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs__panel {
+  min-width: 0;
+}
+
+.tabs__panel:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+/* ---- loading, empty and error states */
+
+/* A region stacks whatever it shows (one table, or several blocks) with an even rhythm. */
+.region {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.page__content > .region {
+  gap: 20px;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.region--compact .state {
+  padding: 16px 12px;
+}
+
+.state__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.state__icon--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.state__title {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.state__message {
+  max-width: 520px;
+  color: var(--text-secondary);
+}
+
+.state--error .btn {
+  margin-top: 6px;
+}
+
+.state--loading {
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.state--loading-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e6ecea 25%, #f2f5f4 50%, #e6ecea 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton--row {
+  height: 40px;
+}
+
+.skeleton--card {
+  height: 112px;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton--item {
+  height: 58px;
+}
+
+.skeleton--title {
+  height: 26px;
+  width: 45%;
+}
+
+.skeleton--line {
+  height: 14px;
+}
+
+.skeleton--short {
+  width: 60%;
+}
+
+.skeleton--block {
+  height: 160px;
+}
+
+.skeleton--map {
+  height: 360px;
+}
+
+/* ---- dialogs and drawers */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  background: rgba(15, 31, 28, 0.5);
+}
+
+.modal-backdrop--dialog {
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.modal-backdrop--drawer {
+  justify-content: flex-end;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  min-width: 0;
+}
+
+.modal--dialog {
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  border-radius: var(--radius-lg);
+}
+
+.modal--dialog.modal--sm {
+  max-width: 460px;
+}
+
+.modal--dialog.modal--md {
+  max-width: 600px;
+}
+
+.modal--dialog.modal--lg {
+  max-width: 780px;
+}
+
+.modal--dialog.modal--xl {
+  max-width: 1040px;
+}
+
+.modal--drawer {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.modal--drawer.modal--md {
+  max-width: 460px;
+}
+
+.modal--drawer.modal--lg {
+  max-width: 640px;
+}
+
+.modal--drawer.modal--xl {
+  max-width: 860px;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal__title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.modal__subtitle {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.modal.is-busy {
+  cursor: progress;
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.drawer__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- toasts */
+
+/*
+ * Toasts appear at the top left of the page area, over the page title in the top bar.
+ * Everything the administrator presses is somewhere else: a dialog or drawer has its buttons at
+ * the bottom and its close button at the top right, drawers slide in from the right, and the top
+ * bar keeps the bell and the account menu on the right. A message that arrives in the middle of
+ * the work therefore covers a title, not a control. (Only the toasts themselves take clicks; the
+ * gaps between them do not.)
+ */
+.toasts {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 40px));
+  pointer-events: none;
+}
+
+/* Inside the console: beside the docked sidebar, in line with the page ... */
+@media (min-width: 1025px) {
+  body:has(.topbar) .toasts {
+    left: calc(var(--sidebar-width) + 20px);
+  }
+}
+
+/* ... and at tablet width after the menu button, which must stay within reach. */
+@media (max-width: 1024px) {
+  body:has(.topbar) .toasts {
+    left: 64px;
+    width: min(360px, calc(100vw - 84px));
+  }
+}
+
+.toasts__region {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 10px 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--teal-600);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+
+.toast__icon {
+  margin-top: 2px;
+  color: var(--teal-700);
+}
+
+.toast__message {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.toast--success {
+  border-left-color: #12b76a;
+}
+
+.toast--success .toast__icon {
+  color: var(--success-text);
+}
+
+.toast--error {
+  border-left-color: var(--danger);
+}
+
+.toast--error .toast__icon {
+  color: var(--danger-text);
+}
+
+.toast .btn--icon {
+  width: 28px;
+  min-height: 28px;
+}
+
+/* ---- notifications drawer */
+
+.notifications__tools {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 32px;
+}
+
+.notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.notification.is-unread {
+  background: var(--teal-50);
+  border-color: #bfe3dd;
+}
+
+.notification__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.notification__time {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.notification__title {
+  font-weight: 800;
+}
+
+.notification__message {
+  overflow-wrap: break-word;
+}
+
+.notification__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.notification__actions:empty {
+  display: none;
+}
+
+.notification__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* A notification with a link: the whole card opens the page it is about. */
+.notification--link {
+  position: relative;
+}
+
+.notification--link:hover {
+  border-color: var(--teal-600);
+}
+
+.notification__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* "Mark as read" stays a separate control on top of the card-wide link. */
+.notification--link .btn {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 820px) {
+  .details--2,
+  .details--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form--grid .form__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal--drawer {
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  .details--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

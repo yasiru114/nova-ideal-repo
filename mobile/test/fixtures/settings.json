@@ -1,0 +1,1 @@
+{"timezone":"Asia/Colombo","morningAbsenceCutoff":"06:00:00","afternoonAbsenceCutoff":"11:00:00","staleLocationSeconds":60,"commissionRate":0.05,"oneWayFactor":0.6,"paymentDueDay":10,"arrivalRadiusMeters":80.0,"approachRadiusMeters":800.0,"weekendTrips":true,"averageSpeedKmh":25.0,"roadDirections":true}

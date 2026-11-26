@@ -1,0 +1,27 @@
+# PostgreSQL for running the backend the way the project report describes (the default profile).
+# Not needed for local development: the "dev" profile uses a local file database instead.
+#
+#   docker compose up -d
+#   set JWT_SECRET to a random string of at least 32 characters, then start the backend without a profile
+#
+# The password below is a local development default. Change it for any shared or real deployment.
+services:
+  postgres:
+    image: postgres:16
+    container_name: novasys-postgres
+    environment:
+      POSTGRES_DB: novasys
+      POSTGRES_USER: novasys
+      POSTGRES_PASSWORD: novasys
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - novasys-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novasys -d novasys"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  novasys-pgdata:

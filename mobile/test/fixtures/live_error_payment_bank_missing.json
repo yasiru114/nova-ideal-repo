@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:55.261798400Z","status":400,"error":"Bad Request","message":"Choose your bank from the list.","path":"/api/parent/invoices/15/pay"}

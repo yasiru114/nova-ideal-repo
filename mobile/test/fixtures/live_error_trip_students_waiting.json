@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:51.038339200Z","status":409,"error":"Conflict","message":"2 students have not been picked up. Mark them as boarded or not present before ending the trip.","path":"/api/driver/trips/37/complete"}

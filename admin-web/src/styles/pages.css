@@ -1,0 +1,867 @@
+/* Styles that belong to one page or one kind of record. */
+
+/* ---- overview: needs attention list and the bar chart */
+
+.attention {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attention__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.attention__item--link:hover {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  color: var(--text);
+}
+
+.attention__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.attention__mark--info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.attention__mark--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.attention__mark--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.attention__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.attention__title {
+  font-weight: 700;
+}
+
+.attention__detail {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart__axis,
+.chart__label,
+.chart__value {
+  fill: var(--text-secondary);
+  font-size: 12px;
+  font-family: var(--font);
+}
+
+.chart__value {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.chart__bar--total {
+  fill: var(--teal-100);
+}
+
+.chart__bar--value {
+  fill: var(--teal-600);
+}
+
+.chart__group.is-highlight .chart__bar--value {
+  fill: var(--teal-900);
+}
+
+.chart__group.is-highlight .chart__label {
+  fill: var(--text);
+  font-weight: 800;
+}
+
+.chart__legend {
+  display: flex;
+  gap: 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart__key::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.chart__key--value::before {
+  background: var(--teal-600);
+}
+
+.chart__key--total::before {
+  background: var(--teal-100);
+  border: 1px solid #b5ddd6;
+}
+
+/* ---- payments */
+
+.stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---- live trips */
+
+.live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas:
+    'map side'
+    'selected selected';
+  gap: 20px;
+  align-items: start;
+}
+
+.live__map {
+  grid-area: map;
+  min-width: 0;
+}
+
+.live__side {
+  grid-area: side;
+  min-width: 0;
+}
+
+.live__selected {
+  grid-area: selected;
+  min-width: 0;
+}
+
+.live__list {
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.trip-card:hover {
+  border-color: var(--teal-600);
+}
+
+.trip-card.is-selected {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  box-shadow: inset 3px 0 0 var(--teal-600);
+}
+
+.trip-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.trip-card__driver {
+  font-weight: 800;
+}
+
+.trip-card__meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.location__age {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.location--stale .location__age {
+  color: var(--warning-text);
+  font-weight: 700;
+}
+
+.roster,
+.stops {
+  display: flex;
+  flex-direction: column;
+}
+
+.roster__item,
+.stops__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.roster__item:last-child,
+.stops__item:last-child {
+  border-bottom: 0;
+}
+
+.roster__who,
+.stops__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.roster__name,
+.stops__name {
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.roster__meta,
+.stops__meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.roster__health {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--warning-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.roster__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.stops__order {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stops__order--start {
+  background: var(--teal-900);
+  color: #ffffff;
+}
+
+/* Schools are square-cornered and coral, as on the map; homes are round and teal. */
+.stops__order--school {
+  border-radius: 8px;
+  background: #fde3dc;
+  color: #a43518;
+}
+
+.stops__item.is-done .stops__name {
+  color: var(--text-secondary);
+}
+
+.stops__item.is-done .stops__order {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+/* The stop a running trip is heading to. */
+.stops__item.is-next .stops__order {
+  background: var(--teal-900);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.35);
+}
+
+/* ---- the phases of a route: homes then schools in the morning, schools then homes in the afternoon */
+
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phases__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.phases__count {
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* The sentence that says which way round a route goes, with a coloured edge per trip type. */
+.route-summary {
+  padding: 8px 12px;
+  border-left: 4px solid var(--teal-600);
+  border-radius: var(--radius-sm);
+  background: var(--teal-50);
+  color: var(--teal-900);
+  font-weight: 700;
+}
+
+.route-summary--afternoon {
+  border-left-color: var(--coral);
+  background: #fef1ed;
+  color: #7a2a14;
+}
+
+/* Small notice with a route that could not be laid along roads. */
+.route-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #f2dfa5;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  color: #6b4508;
+  font-size: 13px;
+}
+
+.route-notice .icon {
+  margin-top: 2px;
+}
+
+/* The totals of a trip's planned route, in one line above its stops. */
+.plan-summary {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  overflow-wrap: break-word;
+}
+
+.plan-summary__label {
+  margin-right: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.stops--editable .stops__item {
+  align-items: center;
+}
+
+.stops__moves {
+  display: flex;
+  gap: 4px;
+}
+
+.stops__moves .btn--icon {
+  width: 34px;
+  min-height: 34px;
+  border: 1px solid var(--border-strong);
+  font-size: 16px;
+  color: var(--text);
+}
+
+.sos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #f2dfa5;
+  border-radius: var(--radius);
+  background: #fffbee;
+}
+
+.sos--active {
+  border-color: #f1a9a3;
+  background: #fff5f4;
+}
+
+.sos__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sos__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.sos__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.sos__title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.sos__time {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.sos__message {
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.sos__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trip-record__title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.trip-record__path-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.trip-record__events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.geofence-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.geofence-event__time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.geofence-event__name {
+  flex: 1;
+  min-width: 120px;
+}
+
+.geofence-event__distance {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---- people: students, parents, drivers */
+
+.person {
+  display: flex;
+  flex-direction: column;
+}
+
+.person__name {
+  font-weight: 700;
+}
+
+.person__meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.seat-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.seat-meters--wide {
+  flex-direction: row;
+  gap: 20px;
+}
+
+.seat-meters--wide .seat-meter {
+  flex: 1;
+}
+
+.seat-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.seat-meter__text {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.seat-meter__track {
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-bg);
+  overflow: hidden;
+}
+
+.seat-meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--teal-600);
+}
+
+.seat-meter__fill.is-full {
+  background: var(--warning-mark);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: middle;
+}
+
+.stars__on {
+  color: #d98b0b;
+  fill: #f5b83d;
+}
+
+.stars__off {
+  color: var(--border-strong);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review__meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.rating-average {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+/* ---- verification */
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.queue__item:hover {
+  border-color: var(--teal-600);
+  color: var(--text);
+}
+
+.queue__item.is-selected {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  box-shadow: inset 3px 0 0 var(--teal-600);
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.document {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'main status'
+    'actions actions';
+  gap: 10px 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.document--missing {
+  background: var(--surface-muted);
+  border-style: dashed;
+}
+
+.document__main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.document__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.document__label {
+  font-weight: 800;
+}
+
+.document__meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: break-word;
+}
+
+.document__note {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.document__status {
+  grid-area: status;
+}
+
+.document__actions {
+  grid-area: actions;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.viewer {
+  min-height: 360px;
+}
+
+.viewer__frame {
+  width: 100%;
+  height: min(70vh, 760px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+}
+
+.viewer__image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---- routes and schools */
+
+.route-picker {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.route__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- support desk */
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket__subject {
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: break-word;
+}
+
+.ticket__response {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--teal-50);
+  border: 1px solid #bfe3dd;
+  border-radius: var(--radius);
+}
+
+/* ---- reports */
+
+.report__head {
+  padding: 8px 20px 0;
+}
+
+/* ---- send notification */
+
+.message-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.message-preview__app {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.message-preview__title {
+  font-weight: 800;
+  overflow-wrap: break-word;
+}
+
+.message-preview .is-placeholder {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.message-preview__reach {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .live {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'map'
+      'side'
+      'selected';
+  }
+
+  .stats--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .seat-meters--wide {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

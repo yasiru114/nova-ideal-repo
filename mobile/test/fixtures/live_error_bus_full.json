@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:48.497093200Z","status":409,"error":"Conflict","message":"No seats are left on the morning trip of Live Test Driver's vehicle.","path":"/api/driver/requests/12/approve"}

@@ -1,0 +1,339 @@
+/* Map widget (Leaflet). Leaflet's own stylesheet is imported by mapWidget.js; this file sizes the
+   maps and draws the markers, lines and geofences in the console's colours. */
+
+.map {
+  position: relative;
+  /* Leaflet uses z-index values up to 1000 inside the map; keep them below the top bar and dialogs. */
+  isolation: isolate;
+  z-index: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e8eeec;
+}
+
+.map__canvas {
+  height: 420px;
+}
+
+/* Two classes, so this wins over Leaflet's own font rule whatever order the stylesheets load in. */
+.map .map__canvas {
+  font-family: var(--font);
+}
+
+.map--live .map__canvas {
+  height: 520px;
+}
+
+/* Leaves room under the map for its key, so both stay in view while the stop list scrolls. */
+.map--route .map__canvas {
+  height: min(640px, calc(100vh - 270px));
+  min-height: 380px;
+}
+
+.map--drawer .map__canvas {
+  height: 320px;
+}
+
+.map--picker .map__canvas {
+  height: 280px;
+}
+
+.map__canvas--pick {
+  cursor: crosshair;
+}
+
+.map__notice {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 1001;
+  padding: 8px 12px;
+  background: var(--warning-bg);
+  border: 1px solid #f2dfa5;
+  border-radius: 10px;
+  color: #6b4508;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Markers built by the widget; Leaflet's default white square is removed. */
+.map-marker {
+  background: none;
+  border: 0;
+}
+
+.map-vehicle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--teal-600);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 31, 28, 0.35);
+}
+
+.map-vehicle--stale {
+  background: #8a9995;
+}
+
+.map-vehicle--sos {
+  background: var(--danger);
+  animation: pulse 1.4s ease-out infinite;
+}
+
+.map-vehicle.is-selected {
+  outline: 3px solid var(--teal-900);
+  outline-offset: 2px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 45, 32, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(217, 45, 32, 0);
+  }
+}
+
+/* A stop of a route, numbered in driving order. The widget sizes the marker (wider for "2–3",
+   larger for the next stop); this box fills it. Homes are round, schools are square-cornered. */
+.map-stop {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--teal-600);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--teal-900);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(15, 31, 28, 0.3);
+}
+
+.map-stop--start {
+  background: var(--teal-900);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.map-stop--school {
+  border-color: var(--coral);
+  border-radius: 8px;
+  color: #a43518;
+}
+
+.map-stop.is-done {
+  background: var(--success-bg);
+  border-color: var(--success-text);
+  color: var(--success-text);
+}
+
+/* The stop a running trip is heading to. */
+.map-stop.is-next {
+  background: var(--teal-900);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 15px;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.4), 0 2px 8px rgba(15, 31, 28, 0.45);
+}
+
+.map-point {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 31, 28, 0.3);
+}
+
+.map-point--school {
+  background: var(--coral);
+}
+
+.map-point--sos {
+  background: var(--danger);
+  border-radius: 50%;
+}
+
+/* Leaflet writes colours as SVG attributes; CSS properties take precedence over them. */
+
+/* The planned route: one line per leg, along the roads, on a white edge that keeps it readable. */
+.map-route-edge {
+  stroke: #ffffff;
+  stroke-opacity: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-route-line {
+  stroke: var(--teal-600);
+  stroke-opacity: 0.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Without road directions, and while an order is being edited: straight from stop to stop. */
+.map-route-line--straight {
+  stroke-dasharray: 1 11;
+}
+
+/* The leg to a stop that is done, and the leg to the next stop of a running trip. */
+.map-route-line--done {
+  stroke: #8a9995;
+}
+
+.map-route-line--next {
+  stroke: var(--teal-900);
+}
+
+/* The GPS positions recorded during a trip, drawn over the plan. */
+.map-track-line {
+  stroke: var(--coral);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* In a trip record the plan is compared with the recorded path. The planned road is drawn as a
+   broad, lighter band and the recorded path as a thin line on it, so both can be seen where
+   the driver kept to the plan, and the thin line leaves the band where the driver did not. */
+.map--drawer .map-route-edge {
+  stroke-width: 14px;
+}
+
+.map--drawer .map-route-line:not(.map-route-line--straight) {
+  stroke-width: 10px;
+  stroke-opacity: 0.5;
+}
+
+.map-fence {
+  stroke: var(--teal-600);
+  fill: var(--teal-600);
+  fill-opacity: 0.1;
+}
+
+.map-fence--school {
+  stroke: var(--coral);
+  fill: var(--coral);
+  fill-opacity: 0.12;
+}
+
+/* ---- the key under a route map: small samples of the markers and lines, with their meaning */
+
+.map-key-holder:empty {
+  display: none;
+}
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.map-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-key__sample {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--teal-600);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--teal-900);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.map-key__sample--start {
+  background: var(--teal-900);
+  border-color: var(--teal-900);
+  color: #ffffff;
+}
+
+.map-key__sample--school {
+  border-color: var(--coral);
+  border-radius: 6px;
+  color: #a43518;
+}
+
+.map-key__sample--done {
+  background: var(--success-bg);
+  border-color: var(--success-text);
+  color: var(--success-text);
+}
+
+.map-key__sample--next {
+  background: var(--teal-900);
+  border-color: var(--teal-900);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.35);
+}
+
+.map-key__sample--fence {
+  border-width: 1.5px;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+/* Line samples: a short stroke instead of a marker. */
+.map-key__sample--road,
+.map-key__sample--road-band,
+.map-key__sample--road-done,
+.map-key__sample--road-next,
+.map-key__sample--straight,
+.map-key__sample--track {
+  width: 28px;
+  height: 0;
+  border: 0;
+  border-top: 4px solid var(--teal-600);
+  border-radius: 2px;
+  background: none;
+}
+
+.map-key__sample--road-done {
+  border-top-color: #8a9995;
+}
+
+.map-key__sample--road-next {
+  border-top-width: 6px;
+  border-top-color: var(--teal-900);
+}
+
+.map-key__sample--straight {
+  border-top-style: dotted;
+}
+
+.map-key__sample--track {
+  border-top-width: 3px;
+  border-top-color: var(--coral);
+}
+
+/* The broad band of the plan in a trip record (see .map--drawer above). */
+.map-key__sample--road-band {
+  border-top-width: 8px;
+  border-top-color: rgba(15, 118, 110, 0.5);
+}
+
+@media (max-width: 1100px) {
+  .map--live .map__canvas,
+  .map--route .map__canvas {
+    height: 420px;
+  }
+}

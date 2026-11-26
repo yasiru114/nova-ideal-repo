@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-25T06:16:51.886297600Z","status":409,"error":"Conflict","message":"1 student is still on board. Record every drop-off before ending the trip.","path":"/api/driver/trips/37/complete"}
